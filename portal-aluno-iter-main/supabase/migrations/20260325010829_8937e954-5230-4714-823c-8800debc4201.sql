@@ -1,0 +1,3 @@
+ALTER TABLE installments DROP CONSTRAINT installments_status_check;
+ALTER TABLE installments ADD CONSTRAINT installments_status_check CHECK (status = ANY (ARRAY['pago'::text, 'pendente'::text, 'atrasado'::text, 'cancelado'::text, 'suspenso'::text]));
+UPDATE installments SET status = 'cancelado', updated_at = now() WHERE enrollment_id = '1cd4a23e-3fbb-4650-8eb6-9fd4ef76d8e8' AND status IN ('pendente', 'atrasado');

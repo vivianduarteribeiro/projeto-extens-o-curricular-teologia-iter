@@ -1,0 +1,1 @@
+ALTER TABLE courses ADD COLUMN online_class_url TEXT CHECK (online_class_url IS NULL OR online_class_url ~* '^https?://');

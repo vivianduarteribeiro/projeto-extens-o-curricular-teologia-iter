@@ -1,0 +1,2 @@
+ALTER TABLE public.enrollments DROP CONSTRAINT enrollments_status_check;
+ALTER TABLE public.enrollments ADD CONSTRAINT enrollments_status_check CHECK (status = ANY (ARRAY['ativa','pendente_pagamento','trancada','concluida','cancelada']));
